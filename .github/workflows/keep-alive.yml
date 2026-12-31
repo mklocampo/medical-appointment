@@ -1,0 +1,15 @@
+name: Keep Render awake for medical-appointment
+
+on:
+  schedule:
+    # Every 14 minutes from 13:00 to 23:00 UTC (7:00 a.m. to 5:56 p.m. in Costa Rica)
+    - cron: '*/14 13-23 * * *'
+  workflow_dispatch: # Allows you to run it manually from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping to Render
+        run: |
+          curl -s -o /dev/null -w "Código HTTP: %{http_code}\n" --max-time 60 --retry 2 --retry-delay 10 https://medical-appointment-ehht.onrender.com/health/ping
