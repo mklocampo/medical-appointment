@@ -12,4 +12,4 @@ jobs:
     steps:
       - name: Ping to Render
         run: |
-          curl -s -o /dev/null -w "Código HTTP: %{http_code}\n" --max-time 60 --retry 2 --retry-delay 10 https://medical-appointment-ehht.onrender.com/health/ping
+          curl -f -s -o /dev/null -w "Código HTTP: %{http_code}\n" --max-time 240 --retry 2 --retry-delay 15 https://medical-appointment-ehht.onrender.com/health/ping
